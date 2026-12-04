@@ -1,0 +1,342 @@
+{
+  "app": "Simple Wave Generator",
+  "version": "1.6",
+  "presets": [
+    {
+      "name": "Acex Cricket 1",
+      "duration": 1.2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Cricket 1\r\n0.65*(1-exp(-t/0.003))*(1-exp(-t/0.003))*(1-(t/1.2)*(t/1.2))*(1-(t/1.2)*(t/1.2))*(t<1.2)*sin(2*pi*(5200*t+180*sin(2*pi*35*t)))"
+    },
+    {
+      "name": "Acex Cricket 2",
+      "duration": 1.2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Cricket 1 - High Frequency\r\n0.65*(1-exp(-t/0.003))*(1-exp(-t/0.003))*(1-(t/1.2)*(t/1.2))*(1-(t/1.2)*(t/1.2))*(t<1.2)*sin(2*pi*(8500*t+180*sin(2*pi*35*t)))"
+    },
+    {
+      "name": "Acex Cricket 3",
+      "duration": 1.2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Cricket 2\r\n0.8*(t<1.2)*(1-exp(-t/0.002))*(1-exp(-((sin(2*pi*2*t))^8)*100))*(0.5+0.5*sin(2*pi*4800*t))*sin(2*pi*4800*t)"
+    },
+    {
+      "name": "Acex Bass Drop 1",
+      "duration": 1.2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex bass drop 1 (short)\r\n0.9*(1-exp(-t/0.01))*(1-exp(-t/0.01))*(0.76+0.24*exp(-((t-0.64)/0.22)\r\n*((t-0.64)/0.22)))*(1-(t/1.1)*(t/1.1))*(1-(t/1.1)\r\n*(t/1.1))*(t<1.1)*sin(2*pi*(223.43*(1-exp(-0.786*t))-45.73*t))"
+    },
+    {
+      "name": "Acex Bass Drop 2",
+      "duration": 1.6,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex bass drop 2\r\n0.9*(1-exp(-t/0.012))*(0.73+0.14*exp(-t/0.12)+0.27*exp(-((t-0.87)/0.17)\r\n*((t-0.87)/0.17)))*((1+cos(pi*t/1.52))/2)*(t<1.52)\r\n*sin(2*pi*(360.7*(1-exp(-0.5826*t))-60.29*t))"
+    },
+    {
+      "name": "Acex Bass Drop 2 (boost)",
+      "duration": 1.6,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex nice bass drop 2 (t = time in seconds)\r\n0.5\r\n* (1-exp(-t/0.01)) * (1-exp(-t/0.01))\r\n* (0.253 + 0.514*exp(-t) + 0.534*exp(-((t-0.873)/0.155)*((t-0.873)/0.155)))\r\n* (1-(t/1.48)^9) * (t<1.48)\r\n* sin(2*pi*(388.38*(1-exp(-0.5589*t)) - 66.26*t))"
+    },
+    {
+      "name": "Acex Bass 1",
+      "duration": 4,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex bass 1\r\n0.8*exp(-0.65*t)*sin(2*pi*(48*t+6*(1-exp(-18*t))))"
+    },
+    {
+      "name": "Acex Bass 2",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex bass 2\r\n0.8*sin(2*pi*55*t)*exp(-2*t)"
+    },
+    {
+      "name": "Acex Bass 3",
+      "duration": 1.5,
+      "x": 0,
+      "y": 0.9,
+      "f": 45,
+      "expression": "// Acex Bass 3: f = note (Hz), y = volume. Pitch drops fast then rings out\r\ny*tanh(2*sin(2*pi*(f*t + 0.1*f*(1-exp(-t/0.05)))))/0.964\r\n* (1-exp(-t/0.002)) * exp(-t/0.9)\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Pluck",
+      "duration": 3.5,
+      "x": 138,
+      "y": 0.9,
+      "f": 55,
+      "expression": "// Acex Pluck\r\ny*exp(-9*t)*(sin(2*pi*f*t)+0.8*sin(2*pi*2.01*f*t)+0.55*sin(2*pi*3.02*f*t)+0.35*sin(2*pi*4.03*f*t)+0.2*sin(2*pi*6.1*f*t))*(1-exp(-t*500))*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Trance Bass",
+      "duration": 3.5,
+      "x": 138,
+      "y": 0.9,
+      "f": 55,
+      "expression": "// Acex Trance Bass\r\ny*exp(-5*t)*(sin(2*pi*f*t)+0.55*sin(4*pi*f*t)+0.3*sin(6*pi*f*t)+0.12*sin(8*pi*f*t))*(1-exp(-t*180))*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Trance offbeat Bass",
+      "duration": 3.5,
+      "x": 138,
+      "y": 0.9,
+      "f": 55,
+      "expression": "//Acex Trance Offbeat Bass: x = BPM, f = note (Hz), y = volume\r\ny*(sin(2*pi*f*t) + sin(4*pi*f*t)/2 + sin(6*pi*f*t)/3 + sin(8*pi*f*t)/4)/1.3\r\n* ((t*x/60)%1 > 0.5)\r\n* tanh(60*((t*x/60)%1 - 0.5))\r\n* exp(-6*((t*x/60)%1 - 0.5))\r\n* (1-((t*x/60)%1)^6)\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Trance Mid Bass",
+      "duration": 3.5,
+      "x": 138,
+      "y": 0.9,
+      "f": 55,
+      "expression": "// Trance Mid Bass - Punchy Offbeat\r\ny*tanh(2.8*(sin(2*pi*f*t)+0.32*sin(4*pi*f*t)+0.12*sin(6*pi*f*t)))\r\n*((t*x/60)%1>0.5)*exp(-4.5*((t*x/60)%1-0.5))*(1-exp(-((t*x/60)%1-0.5)*90))*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Trance Sub Bass",
+      "duration": 3.5,
+      "x": 138,
+      "y": 0.9,
+      "f": 55,
+      "expression": "// Trance Sub Bass - Deep Offbeat\r\ny*(sin(2*pi*f*t)+0.12*sin(4*pi*f*t))*((t*x/60)%1>0.5)*(1-exp(-((t*x/60)%1-0.5)*100))*exp(-2.8*((t*x/60)%1-0.5))*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Psy-Trance Mid Bass",
+      "duration": 3.3,
+      "x": 145,
+      "y": 0.9,
+      "f": 50,
+      "expression": "//Acex Psy-Trance Mid Bass - Bright Rolling\r\ny*(sin(2*pi*2*f*t)+0.45*sin(2*pi*4*f*t)+0.25*sin(2*pi*6*f*t)+0.12*sin(2*pi*8*f*t))\r\n*((t*x/15)%4>1)\r\n*tanh(2.5*(1-exp(-((t*x/15)%1)*50))*sin(2*pi*2*f*t))\r\n*exp(-((t*x/15)%1)*6)\r\n*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Acex Psy-Trance Bass",
+      "duration": 3.3,
+      "x": 145,
+      "y": 0.9,
+      "f": 50,
+      "expression": "// Acex Psy-Trance Rolling Bass - Tight and Punchy\r\ny*(sin(2*pi*f*t)+0.22*sin(4*pi*f*t)+0.08*sin(6*pi*f*t))\r\n*((t*x/15)%4>1)\r\n*(1-exp(-((t*x/15)%1)*45))\r\n*exp(-((t*x/15)%1)*7)\r\n*(1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Sub Bass",
+      "duration": 2,
+      "x": 0,
+      "y": 0.9,
+      "f": 45,
+      "expression": "// Sub bass: f = note (Hz), y = volume. Deep sine with a little warmth\r\ny*tanh(1.3*sin(2*pi*f*t))/0.862\r\n* (1-exp(-t/0.01)) * exp(-t/1.5)\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Reggae Bass",
+      "duration": 6.5,
+      "x": 75,
+      "y": 0.9,
+      "f": 55,
+      "expression": "// Reggae bass: x = BPM, f = root note (Hz), y = volume\r\n// notes per bar: root, root, minor 3rd, 5th (edit 3 and 7 for other notes)\r\ny*tanh(1.5*sin(2*pi*f*2^((3*((int(t*x/60)%4>1)*(int(t*x/60)%4<3)) + 7*(int(t*x/60)%4>2))/12)*t))/0.905\r\n* tanh(40*((t*x/60)%1)) * exp(-1.2*((t*x/60)%1))\r\n* (1-((t*x/60)%1)^8)\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Sinus",
+      "duration": 2,
+      "x": 0,
+      "y": 0.8,
+      "f": 110,
+      "expression": "// Sine wave: f = frequency (Hz), y = volume\r\ny*sin(2*pi*f*t)\r\n* (1-exp(-t/0.005))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Saw",
+      "duration": 2,
+      "x": 0,
+      "y": 0.6,
+      "f": 110,
+      "expression": "// Sawtooth wave: f = frequency (Hz), y = volume\r\ny*(2*((t*f)%1) - 1)\r\n* (1-exp(-t/0.005))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Triangle",
+      "duration": 2,
+      "x": 0,
+      "y": 0.8,
+      "f": 110,
+      "expression": "// Triangle wave: f = frequency (Hz), y = volume\r\ny*(4*abs((t*f)%1 - 0.5) - 1)\r\n* (1-exp(-t/0.005))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Ding Dong",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Ding dong (two bells)\r\nsin(2*pi*t*725)*exp(-t*5)*(1-exp(-t*30))+(step(t-5)-step(t-.3))\r\n*sin(2*pi*(t-.3)*565)*1.3*exp(-(t-.3)*5)*(1-exp(-(t-.3)*30))"
+    },
+    {
+      "name": "Beam Fade",
+      "duration": 10,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Beam fade\r\nsin(5000*t+sin(300*t*t*exp(-t/4))*5)*exp(-t/3)"
+    },
+    {
+      "name": "Car Alarm",
+      "duration": 2.8,
+      "x": 0.7,
+      "y": 600,
+      "f": 1400,
+      "expression": "// Car alarm: x = seconds per siren cycle, y = low freq (Hz), f = high freq (Hz)\r\nsin(pi*(t%x)/x)*sin(2*pi*(y*t + (exp((t%x)*ln(f-y)/x)-1)/(ln(f-y)/x)))"
+    },
+    {
+      "name": "Sonar",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Sonar ping\r\nsin(2*pi*t*2000)*exp(-t*3)*(sin(2*pi*3*t)+sin(2*pi*23*t))/2"
+    },
+    {
+      "name": "Chord",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 220,
+      "expression": "// Chord: f = root note (Hz)\r\n0.3*sin(2*pi*t*f)+0.3*sin(2*pi*t*f*1.2599)+0.3*sin(2*pi*t*f*1.4983)"
+    },
+    {
+      "name": "White Noise",
+      "duration": 2,
+      "x": 0,
+      "y": 0.5,
+      "f": 0,
+      "expression": "// White noise: y = volume\r\ny*(1-rand(2))\r\n* (1-exp(-t/0.005))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Cymbal (crash)",
+      "duration": 4,
+      "x": 0,
+      "y": 0.9,
+      "f": 1.2,
+      "expression": "// Cymbal crash: y = volume, f = decay time (seconds)\r\ny*(0.55*(1-rand(2))\r\n  + 0.45*tanh(2*(sin(2*pi*3180*t)+sin(2*pi*4470*t)+sin(2*pi*5950*t)+sin(2*pi*7410*t)+sin(2*pi*9120*t)+sin(2*pi*11260*t))/3))\r\n* (1-exp(-t/0.001)) * (0.4*exp(-t/(f*0.25)) + 0.6*exp(-t/f))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Hi-Hat",
+      "duration": 0.4,
+      "x": 0,
+      "y": 0.9,
+      "f": 0.06,
+      "expression": "// Hi-hat: y = volume, f = decay time (seconds, try 0.03 to 0.3)\r\ny*(0.55*(1-rand(2))\r\n  + 0.45*tanh(2*(sin(2*pi*3180*t)+sin(2*pi*4470*t)+sin(2*pi*5950*t)+sin(2*pi*7410*t)+sin(2*pi*9120*t)+sin(2*pi*11260*t))/3))\r\n* (1-exp(-t/0.001)) * (0.4*exp(-t/(f*0.25)) + 0.6*exp(-t/f))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Ocean Waves",
+      "duration": 12,
+      "x": 6,
+      "y": 0.8,
+      "f": 0,
+      "expression": "// Ocean waves: x = seconds per wave, y = volume\r\ny*(0.1 + 0.9*(0.6*sin(pi*t/x)*sin(pi*t/x) + 0.4*sin(pi*t/(x*1.31)+0.7)*sin(pi*t/(x*1.31)+0.7)))\r\n* (0.75*(1-rand(2)) + 0.25*(sin(2*pi*52*t) + sin(2*pi*83*t+1))/2)\r\n* (1-exp(-t/0.5))\r\n* (1-(t/(N*T))^8)"
+    },
+    {
+      "name": "Bird Chirp",
+      "duration": 3.6,
+      "x": 0.22,
+      "y": 0.6,
+      "f": 2800,
+      "expression": "// Bird chirp: f = start pitch (Hz), x = seconds between chirps, y = volume\r\n// 3 chirps then a pause (cycle 1.2 s)\r\ny*((t%1.2)<0.66)*((t%x)<0.09)*sin(pi*(t%x)/0.09)\r\n*sin(2*pi*(f*(t%x) + 8333*(t%x)*(t%x)))"
+    },
+    {
+      "name": "Bird Trill",
+      "duration": 3,
+      "x": 0,
+      "y": 0.6,
+      "f": 3000,
+      "expression": "// Bird trill: f = centre pitch (Hz), y = volume\r\ny*((t%1.5)<0.9)*sin(pi*(t%1.5)/0.9)\r\n*sin(2*pi*f*t + 40*sin(2*pi*25*t))"
+    },
+    {
+      "name": "Acex Kick Drum 1",
+      "duration": 1,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Kick Drum 1\r\ntanh(sin(2 * pi * (45 * t - 12 * exp(-t * 25))) * 2.5) * exp(-t * 5)"
+    },
+    {
+      "name": "Acex Kick Drum 2",
+      "duration": 1,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Kick Drum 2\r\ntanh(sin(2 * pi * (42 * t - 18 * exp(-t * 32))) * 3.0) * exp(-t * 4.5) * (1 - exp(-t * 400))"
+    },
+    {
+      "name": "Acex Kick Drum 3",
+      "duration": 1.5,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Kick Drum 3\r\ntanh(sin(2 * pi * (38 * t - 15 * exp(-t * 14))) * 2.8) * exp(-t * 2.5)"
+    },
+    {
+      "name": "Acex Kick Drum 4",
+      "duration": 1,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Kick Drum 4\r\ntanh((sin(2 * pi * (48 * t - 22 * exp(-t * 28))) + 0.25 * sin(2 * pi * (96 * t - 35 * exp(-t * 35)))) * 3.8) * exp(-t * 5.2)"
+    },
+    {
+      "name": "Acex Kick Drum 5",
+      "duration": 1,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Kick Drum 5\r\ntanh(sin(2 * pi * (42 * t - 18 * exp(-t * 32))) * 3.0) * exp(-t * 4.5) * (1 - exp(-t * 400))"
+    },
+    {
+      "name": "Acex Crash 1",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Crash 1\r\ntanh(sin(2 * pi * 540 * t + 9 * sin(2 * pi * 1480 * t + 11 * sin(2 * pi * 3710 * t + 8 * sin(2 * pi * 8230 * t)))) * 1.4) * exp(-t * 2.4) * (1 - exp(-t * 1500))"
+    },
+    {
+      "name": "Acex Crash 2",
+      "duration": 2.5,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Crash 2\r\ntanh((sin(2 * pi * (3200 * t)) + 0.8 * sin(2 * pi * (4750 * t)) + 0.6 * sin(2 * pi * (6900 * t)) + 0.5 * sin(2 * pi * (9400 * t))) * 1.8) * exp(-t * 2.2) * (1 - exp(-t * 800))"
+    },
+    {
+      "name": "Acex Riser 1",
+      "duration": 4,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Riser 1\r\ntanh(sin(2 * pi * (120 * t + 180 * t * t)) * 1.6 + 0.35 * sin(2 * pi * (1900 * t + 900 * t * t))) * (0.1 + 0.9 * (t / 4.0))"
+    },
+    {
+      "name": "Acex Riser 2",
+      "duration": 3,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Riser 2\r\ntanh(sin(2 * pi * (200 * t + 350 * t * t)) * 2.8) * sin(pi * t * 3) * (t / 3.0)"
+    },
+    {
+      "name": "Acex Soft Bass Drop(137-53Hz)",
+      "duration": 2,
+      "x": 0,
+      "y": 0,
+      "f": 0,
+      "expression": "// Acex Soft Bass Drop (137-53Hz) (t = time in seconds)\r\n(1-exp(-t/0.002))\r\n* (0.0272 + 0.1765*t + 0.0254*t*t)\r\n* (1-(t/1.84)^200) * (t<1.84)\r\n* sin(2*pi*(-0.5185*t^4 + 5.9033*t^3 - 35.998*t^2 + 136.885*t - 0.9423))\r\n\r\n"
+    }
+  ]
+}
