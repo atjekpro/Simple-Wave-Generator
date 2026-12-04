@@ -8,9 +8,14 @@ A lightweight portable expression-based wave generator for Windows x86, develope
 * No external DLL or framework required
 * Sound generation from mathematical expressions
 * Built-in presets (bass, drums, pluck, noise, nature sounds, and more)
+* Preset manager with adjustable parameters
 * Real-time preview playback
 * Waveform visualization with clipping indicator
-* Export to WAV
+* Built-in audio effects:
+  * Reverb
+  * Delay
+  * Reverse
+* WAV export (PCM 16-bit, mono or stereo)
 
 ## Supported Formats
 
@@ -39,16 +44,33 @@ A lightweight portable expression-based wave generator for Windows x86, develope
 * Clipped sections highlighted in red
 * Updated on every Preview and Export WAV
 
+## Audio Effects
+
+* Reverb — Adds spatial ambience and depth to the generated sound.
+* Delay — Adds repeating echoes with adjustable delay characteristics.
+* Reverse — Reverses the audio playback direction.
+
 ## Expression Syntax
 
-* Variables: `t` (time), `n` (sample index), `N` (total samples), `T` (1 / sample rate), `pi`, `x`, `y`, `f`
-* Operators: `+` `-` `*` `/` `%` `^` `<` `>` `( )`
-* Functions: `sin` `cos` `tan` `asin` `acos` `atan` `sinh` `cosh` `tanh` `sqrt` `abs` `sgn` `log` `ln` `exp` `db` `idb` `step` `int` `rand` `limit`
-* Comments start with `//`
+### Variables
 
-Example (sine wave with fade-in and fade-out, `f` = 110, `y` = 0.8):
+`t` (time), `n` (sample index), `N` (total samples), `T` (1 / sample rate), `pi`, `x`, `y`, `f`
 
-```
+### Operators
+
+`+` `-` `*` `/` `%` `^` `<` `>` `( )`
+
+### Functions
+
+`sin` `cos` `tan` `asin` `acos` `atan` `sinh` `cosh` `tanh` `sqrt` `abs` `sgn` `log` `ln` `exp` `db` `idb` `step` `int` `rand` `limit`
+
+Comments start with `//`.
+
+### Example
+
+Sine wave with fade-in and fade-out (`f` = 110, `y` = 0.8):
+
+```text
 y*sin(2*pi*f*t)
 * (1-exp(-t/0.005))
 * (1-(t/(N*T))^8)
@@ -58,6 +80,7 @@ y*sin(2*pi*f*t)
 
 * Windows x86
 * No installation required
+* No external DLLs or third-party frameworks required
 
 ## Version
 
@@ -71,17 +94,28 @@ y*sin(2*pi*f*t)
 * WAV export (mono/stereo).
 * Added waveform visualization with time axis, amplitude grid, peak info, and clipping indicator.
 
+#### v1.5 – v1.6 — Effects & Preset Manager Update
+
+* Updated and improved the preset manager.
+* Added Reverb audio effect.
+* Added Delay audio effect.
+* Added Reverse audio effect.
+* Various improvements and bug fixes.
+
 ### Current Version
 
-v1.4
+**v1.6**
 
 ## Project Summary
 
-WaveGen is a lightweight, portable wave generator that creates sounds from mathematical expressions. Sounds can be previewed instantly, inspected in the waveform panel, and exported to WAV.
+WaveGen is a lightweight, portable wave generator that creates sounds from mathematical expressions. It features a built-in preset library, real-time audio preview, waveform visualization, and audio effects including Reverb, Delay, and Reverse.
 
-The application is designed for Windows x86 and is developed using Pascal with Delphi 7. WaveGen is portable, requires no installation, and operates without external DLLs or third-party frameworks.
+Generated sounds can be inspected and exported to WAV format. Designed for Windows x86, WaveGen is developed using Pascal with Delphi 7 and requires no installation, external DLLs, or third-party frameworks.
 
-## Preview https://www.youtube.com/watch?v=XLeu9hyd7rg&t=4s
+## Preview
 
+https://www.youtube.com/watch?v=XLeu9hyd7rg&t=4s
 
-Acex Project 2026.
+---
+
+**Acex Project 2026.**
