@@ -112,7 +112,7 @@ WaveGen is a lightweight, portable wave generator that creates sounds from mathe
 
 Generated sounds can be inspected and exported to WAV format. Designed for Windows x86, WaveGen is developed using Pascal with Delphi 7 and requires no installation, external DLLs, or third-party frameworks.
 
-## Preview
+## v1.4 Preview
 
 https://www.youtube.com/watch?v=XLeu9hyd7rg&t=4s
 
