@@ -94,12 +94,21 @@ y*sin(2*pi*f*t)
 * WAV export (mono/stereo).
 * Added waveform visualization with time axis, amplitude grid, peak info, and clipping indicator.
 
-#### v1.5 – v1.6 — Effects & Preset Manager Update
+### Version History
 
-* Updated and improved the preset manager.
-* Added Reverb audio effect.
-* Added Delay audio effect.
-* Added Reverse audio effect.
+#### v1.4 — Expression Wave Generator
+
+* Expression parser with mathematical functions and variables.
+* Built-in preset library with adjustable parameters.
+* Real-time audio preview.
+* WAV export (mono/stereo).
+* Waveform visualization with clipping indicator.
+
+#### v1.5 – v1.6 — Improvements & Effects
+
+* Updated preset manager with JSON import/export.
+* Added Reverb, Delay, and Reverse effects.
+* Added temporary FX preview before applying effects.
 * Various improvements and bug fixes.
 
 ### Current Version
