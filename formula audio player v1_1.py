@@ -5,6 +5,7 @@ import operator as op
 import math
 import os
 import time
+import tempfile
 import wave
 import pygame
 import numpy as np
@@ -370,24 +371,40 @@ def generate_audio(preset):
 # WAV EXPORT
 #================================
 
-def get_export_dir():
+def export_candidates():
 
-    candidates = [
+    folders = [
         "/storage/emulated/0/Download",
         "/storage/emulated/0/Music",
+        "/storage/emulated/0/Documents",
+        "/storage/emulated/0",
         "/sdcard/Download",
-        os.path.expanduser("~"),
-        os.getcwd()
+        "/sdcard"
     ]
 
-    for path in candidates:
+    try:
+        folders.append(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+    except Exception:
+        pass
 
-        if os.path.isdir(path) and os.access(
-            path, os.W_OK
-        ):
-            return path
+    folders.append(os.path.expanduser("~"))
 
-    return os.getcwd()
+    try:
+        folders.append(os.getcwd())
+    except Exception:
+        pass
+
+    folders.append(tempfile.gettempdir())
+
+    unique = []
+
+    for f in folders:
+        if f and f not in unique:
+            unique.append(f)
+
+    return unique
 
 
 def save_wav(pcm, path):
@@ -974,27 +991,34 @@ def editor_export():
     if pcm is None:
         return
 
-    try:
+    name = time.strftime("atjek_formula_%Y%m%d_%H%M%S.wav")
 
-        folder = get_export_dir()
-
-        name = time.strftime(
-            "formula_%Y%m%d_%H%M%S.wav"
-        )
+    for folder in export_candidates():
 
         path = os.path.join(folder, name)
 
-        save_wav(pcm, path)
+        try:
 
-        set_message("Saved: " + path, GREEN)
+            if not os.path.isdir(folder):
+                continue
 
-    except Exception as e:
+            save_wav(pcm, path)
 
-        set_message(
-            "Export error: " +
-            type(e).__name__ + ": " + str(e),
-            RED
-        )
+            if os.path.getsize(path) <= 44:
+                raise IOError("file is empty")
+
+            set_message("Saved: " + path, GREEN)
+            return
+
+        except Exception as e:
+
+            print("Export failed:", path, repr(e))
+
+    set_message(
+        "Export failed in all folders. Allow storage "
+        "access for Pydroid 3 in Android settings.",
+        RED
+    )
 
 
 def start_keyboard():
@@ -1381,9 +1405,9 @@ def draw_player():
     draw_text(
         "Atjek Project 2026",
         margin,
-        int(620 * SCALE),
+        int(623 * SCALE),
         SMALL,
-        GRAY
+        0xff00ff
     )
 
     # Error display
